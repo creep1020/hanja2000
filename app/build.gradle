@@ -10,7 +10,24 @@ android {
         applicationId 'kr.hanja.study'
         minSdk 23
         targetSdk 35
-        versionCode 42
-        versionName '0.42'
+        versionCode 43
+        versionName '0.43'
+    }
+
+    signingConfigs {
+        stable {
+            storeFile file(System.getenv('HANJA_KEYSTORE') ?: 'missing.jks')
+            storePassword System.getenv('HANJA_PASSWORD')
+            keyAlias 'hanja'
+            keyPassword System.getenv('HANJA_PASSWORD')
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (System.getenv('HANJA_KEYSTORE')) {
+                signingConfig signingConfigs.stable
+            }
+        }
     }
 }
