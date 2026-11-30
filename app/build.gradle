@@ -1,33 +1,15 @@
-plugins {
-    id 'com.android.application'
-}
-
+plugins { id 'com.android.application' }
 android {
-    namespace 'kr.hanja.study'
-    compileSdk 35
-
-    defaultConfig {
-        applicationId 'kr.hanja.study'
-        minSdk 23
-        targetSdk 35
-        versionCode 43
-        versionName '0.43'
-    }
-
-    signingConfigs {
-        stable {
-            storeFile file(System.getenv('HANJA_KEYSTORE') ?: 'missing.jks')
-            storePassword System.getenv('HANJA_PASSWORD')
-            keyAlias 'hanja'
-            keyPassword System.getenv('HANJA_PASSWORD')
-        }
-    }
-
-    buildTypes {
-        debug {
-            if (System.getenv('HANJA_KEYSTORE')) {
-                signingConfig signingConfigs.stable
-            }
-        }
-    }
+ namespace 'kr.hanja.study'
+ compileSdk 35
+ defaultConfig { applicationId 'kr.hanja.study'; minSdk 23; targetSdk 35; versionCode 200; versionName '0.200' }
+ signingConfigs {
+  stable {
+   storeFile file(System.getenv('HANJA_KEYSTORE') ?: 'missing.jks')
+   storePassword System.getenv('HANJA_PASSWORD')
+   keyAlias 'hanja'
+   keyPassword System.getenv('HANJA_PASSWORD')
+  }
+ }
+ buildTypes { debug { if (System.getenv('HANJA_KEYSTORE')) signingConfig signingConfigs.stable } }
 }
