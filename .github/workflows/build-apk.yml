@@ -37,11 +37,11 @@ jobs:
           APK=app/build/outputs/apk/debug/app-debug.apk
           unzip -p "$APK" assets/index.html > "$RUNNER_TEMP/packaged.html"
           cmp app/src/main/assets/index.html "$RUNNER_TEMP/packaged.html"
-          grep -q 'v0.200' "$RUNNER_TEMP/packaged.html"
+          grep -q 'v0.201' "$RUNNER_TEMP/packaged.html"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK"
-          cp "$APK" hanja-2000-v0.200.apk
+          cp "$APK" hanja-2000-v0.201.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: hanja-2000-v0.200
-          path: hanja-2000-v0.200.apk
+          name: hanja-2000-v0.201
+          path: hanja-2000-v0.201.apk
           if-no-files-found: error
