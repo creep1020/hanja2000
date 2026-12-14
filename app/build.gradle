@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
  namespace 'kr.hanja.study'
  compileSdk 35
- defaultConfig { applicationId 'kr.hanja.study'; minSdk 23; targetSdk 35; versionCode 218; versionName '0.218' }
+ defaultConfig { applicationId 'kr.hanja.study'; minSdk 23; targetSdk 35; versionCode 219; versionName '0.219' }
  signingConfigs {
   stable {
    storeFile file(System.getenv('HANJA_KEYSTORE') ?: 'missing.jks')
