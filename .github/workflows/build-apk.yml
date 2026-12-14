@@ -37,11 +37,11 @@ jobs:
           APK=app/build/outputs/apk/debug/app-debug.apk
           unzip -p "$APK" assets/index.html > "$RUNNER_TEMP/packaged.html"
           cmp app/src/main/assets/index.html "$RUNNER_TEMP/packaged.html" || { echo 'Packaged HTML differs from source'; exit 1; }
-          grep -q 'v0.216' "$RUNNER_TEMP/packaged.html" || { echo 'Expected HTML version v0.216'; exit 1; }
+          grep -q 'v0.217' "$RUNNER_TEMP/packaged.html" || { echo 'Expected HTML version v0.217'; exit 1; }
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK"
-          cp "$APK" hanja-2000-v0.216.apk
+          cp "$APK" hanja-2000-v0.217.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: hanja-2000-v0.216
-          path: hanja-2000-v0.216.apk
+          name: hanja-2000-v0.217
+          path: hanja-2000-v0.217.apk
           if-no-files-found: error
